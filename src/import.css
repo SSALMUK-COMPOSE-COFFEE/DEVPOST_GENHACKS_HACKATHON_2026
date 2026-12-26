@@ -1,0 +1,99 @@
+.import-dialog {
+  width: min(548px, calc(100% - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  color: #172823;
+  background: white;
+  border: 0;
+  border-radius: 14px;
+  box-shadow: 0 20px 75px #09221c30;
+  font: 14px/1.5 var(--sans);
+  overscroll-behavior: contain;
+}
+.import-dialog::backdrop { background: #112a2480; }
+.import-dialog header, .import-dialog footer, .import-row, .import-command,
+.import-dialog button, .import-dialog footer p, .import-icon {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.import-dialog header { padding: 22px 24px 0; gap: 12px; }
+.import-dialog h2 { font-size: 20px; font-weight: 650; letter-spacing: -.035em; }
+.import-icon { border-radius: 9px; color: #00785f; background: #e7f5ef; padding: 9px; }
+.import-dialog button {
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.import-dialog button:disabled { opacity: .6; cursor: wait; }
+.import-dialog .import-close { margin-left: auto; width: 32px; height: 32px; color: #63716b; }
+.import-dialog button:hover { color: #00674f; background: #edf5f1; }
+.import-body { display: grid; grid-template-columns: 100%; gap: 18px; padding: 21px 24px 22px; }
+.import-dialog label { font-weight: 600; font-size: 13px; white-space: nowrap; }
+.import-dialog p { font-size: 12px; color: #63716b; }
+.import-dialog code { font: 12px/1.5 var(--mono); color: #34463f; user-select: all; }
+.import-dialog textarea {
+  display: block;
+  resize: vertical;
+  width: 100%;
+  min-height: 64px;
+  margin: 7px 0;
+  padding: 10px 12px;
+  border: 1px solid #ccd6d0;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+.import-dialog #import-patch {
+  min-height: 104px;
+  font: 12px/1.6 var(--mono);
+  background: #f9faf9;
+  tab-size: 2;
+}
+.import-dialog textarea::placeholder { color: #6d7874; }
+.import-dialog #import-patch::placeholder { white-space: normal; }
+.import-dialog textarea:focus, .import-dialog #import-patch.import-drag {
+  border-color: #00785f;
+  box-shadow: 0 0 0 3px #00785f1a;
+  outline: none;
+}
+.import-dialog #import-patch.import-drag { background: #e7f5ef; border-style: dashed; }
+.import-filename { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #63716b; font-size: 12px; }
+.import-dialog .import-choose { color: #00785f; margin-left: auto; padding: 4px 7px; gap: 6px; }
+.import-info { justify-content: space-between; flex-wrap: wrap; gap: 4px; }
+.import-command { gap: 1px; border-radius: 5px; padding-left: 8px; background: #f0f3f1; }
+.import-command button { height: 28px; width: 29px; color: #50645b; }
+.import-error {
+  display: flex;
+  gap: 8px;
+  font-size: 13px;
+  border-radius: 7px;
+  color: #924012;
+  background: #fff3e8;
+  padding: 10px;
+  overflow-wrap: anywhere;
+}
+.import-error svg { margin-top: 2px; flex-shrink: 0; }
+.import-dialog footer { margin: 0; color: inherit; border-top: 1px solid #dee4df; padding: 16px 24px; }
+.import-dialog footer p { gap: 6px; margin-right: auto; }
+.import-dialog footer button { padding: 0 15px; height: 38px; }
+.import-dialog .import-cancel { border: 1px solid #d5dfd9; }
+.import-dialog .import-submit { color: white; background: #00785f; }
+.import-dialog .import-submit:hover { color: white; background: #00624e; }
+
+@media (max-width: 500px) {
+  .import-dialog header { padding: 16px 16px 0; }
+  .import-body { padding: 16px; gap: 14px; }
+  .import-dialog footer { padding: 14px 16px; flex-wrap: wrap; }
+  .import-dialog footer p { width: 100%; }
+  .import-dialog .import-submit { flex: 1; }
+  .import-dialog #import-patch { height: 124px; }
+}
