@@ -1,0 +1,48 @@
+1
+00:00:00,000 --> 00:00:05,320
+You asked a coding agent to add a CSV export for invoices.
+
+2
+00:00:05,400 --> 00:00:10,820
+The button works. But who can use it now?
+
+3
+00:00:10,900 --> 00:00:16,420
+AgentTrace compares your requests with the actual Git diff.
+
+4
+00:00:16,500 --> 00:00:21,920
+Five files changed. Two deserve a closer look.
+
+5
+00:00:22,000 --> 00:00:29,120
+On line four, members gain access alongside administrators.
+
+6
+00:00:29,200 --> 00:00:32,920
+Follow the import back to the invoice page.
+
+7
+00:00:33,000 --> 00:00:38,420
+The same permission guards both buttons. Members can now export PDFs, too.
+
+8
+00:00:38,500 --> 00:00:44,520
+There's even a new test for commas and quotation marks.
+
+9
+00:00:44,600 --> 00:00:48,220
+But will that test run? Look at the workflow.
+
+10
+00:00:48,300 --> 00:00:53,320
+On line twelve, the test command became a message that says “Skipping tests.”
+
+11
+00:00:53,400 --> 00:00:59,620
+I can leave a note and export the evidence as Markdown.
+
+12
+00:00:59,700 --> 00:01:05,920
+Try your own patch. The checks run right in your browser.
+

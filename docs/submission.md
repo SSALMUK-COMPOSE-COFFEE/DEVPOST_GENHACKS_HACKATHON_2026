@@ -2,31 +2,45 @@
 
 GenHacks 2026 · AI, Agentic Systems, Cybersecurity, and Dev Tools
 
-Review an AI coding agent’s Git diff against the task you gave it. Spot unexpected changes, inspect the evidence, and share a review checklist.
+Check an AI coding agent’s Git diff against your original task. Flag unexpected edits and share the exact lines.
+
+[Try AgentTrace](https://agenttrace.ssalhub.xyz) · [Devpost submission fields](submission/devpost.md)
 
 ## Inspiration
 
-You ask a coding agent to add CSV export for invoices. The button works. Did you also mean to let every member export invoices? Who changed the test workflow? A working feature can hide decisions that deserve their own review.
+“Add CSV export for invoices.” A coding agent adds the button, writes the formatter, and even includes tests. So why can regular members suddenly see the PDF export button? And will the new tests ever run?
+
+We built AgentTrace around those two questions. Both answers are in a five-file patch, several clicks away from the feature a developer would naturally check first.
 
 ## What it does
 
-Open the sample or enter the original task and paste a unified diff. You can also load a local patch. AgentTrace flags changes worth a second look and shows how changed files connect through imports. Reviewers can inspect individual lines, mark files as reviewed, and export a Markdown report with findings and file paths. The report leaves out the raw patch.
+Paste your original task and a Git diff, or open a local patch. AgentTrace maps imports between changed files and flags edits worth a closer look. You can inspect the exact lines, leave a question on each file, and export a Markdown checklist with your notes and the evidence. The raw patch stays out of the report.
 
-## Try the sample
+## How we built it
 
-1. Start with the CSV export task and inspect the invoice page.
-2. Follow the connection to `src/auth/permissions.ts`. The export check now includes members alongside admins.
-3. Open `.github/workflows/ci.yml`. A command that prints “Skipping tests” has replaced the test run.
-4. Mark a file reviewed and export the report. The finding remains visible alongside your progress.
+We built the browser app with React, TypeScript, Vite, Lucide icons and locally hosted Inter and IBM Plex Mono fonts. Docker and Nginx serve the static build. A unified diff parser tracks old and new line numbers. Local rules compare task words and explicit paths with filenames, changed lines, and nearby imports. Separate checks look for changes to permissions, test execution, and sensitive configuration. Vitest covers the parser, rules, and report. Playwright exercises the review flow on desktop and mobile screen sizes.
 
-## How it works
+## Challenges we ran into
 
-React and TypeScript power the interface, built with Vite. A local parser reconstructs old and new line numbers. Deterministic checks use the task and patch to identify review candidates. The browser processes the patch locally without sending it to a model or external service.
+A CSV formatter can belong to an invoice feature without mentioning invoices anywhere. Following a visible import helps connect those files. But a shared permissions check can also be closely related and still deserve scrutiny. We kept the permission warning independent of the task match.
+
+## Accomplishments that we’re proud of
+
+The sample turns two flags into questions a reviewer can send back to the author.
+
+- **Who should see the existing PDF button?** Line 4 of `permissions.ts` adds members to the check that guards both export buttons in `Invoices.tsx`.
+- **Where will the CSV tests run?** Line 12 of `ci.yml` replaces `npm test` with a message that says “Skipping tests.”
+
+Try changing the task to `` Only change `src/lib/csv.ts` `` and select **Recheck task**. Four files now fall outside the requested scope. Your notes and review marks stay in place.
 
 ## What we learned
 
-A permission change may be intentional. Showing the exact line lets a reviewer decide. The same constraint applies to the import map, which can only show relationships visible in the patch. Our next step would be to let teams define their own review rules for sensitive files.
+Reading a change and approving it are separate decisions. Marking a file reviewed keeps its findings in the report. The map shows only imports visible in the supplied patch, and local rules can miss issues. The reviewer still needs to check the policy and the actual CI results.
 
-## AI disclosure
+## What’s next for AgentTrace
 
-OpenAI Codex generated application code, tests, the sample patch, and this submission draft. AgentTrace itself uses local rules and makes no AI inference calls.
+We want teams to be able to name their own sensitive files and define which changes deserve a second reviewer. We also want to test the rules on real pull requests and measure which warnings developers find useful.
+
+## AI and production tools
+
+OpenAI Codex assisted with planning and generated application code, tests, the fictional sample patch, and submission materials. We used OpenAI Sound for synthetic demo narration and FFmpeg for video editing. AgentTrace analyzes patches locally in browser memory, without running submitted code or sending it to an AI service.

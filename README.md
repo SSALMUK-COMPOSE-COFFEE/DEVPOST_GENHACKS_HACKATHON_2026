@@ -13,7 +13,7 @@ npm ci
 npm run dev -- --port 5178
 ```
 
-Open http://localhost:5178. The sample contains a working CSV export, a broader permission check and a skipped CI test step. Select a file to read its diff. Dashed lines show import links visible in the patch. Write a reviewer note under each diff. Mark files reviewed and download a Markdown report with **Export report**.
+Open http://localhost:5178. The sample contains a sample CSV export implementation, a broader permission check and a skipped CI test step. Select a file to read its diff. Dashed lines show import links visible in the patch. Write a reviewer note under each diff. Mark files reviewed and download a Markdown report with **Export report**.
 
 To try the scope check, edit the task with the pencil and enter **Only change `src/lib/csv.ts`**. Recheck the same diff. Four other files now have out-of-scope findings. Your existing review marks stay in place.
 
@@ -55,3 +55,9 @@ BASE_URL=http://localhost:4173 python tests/e2e.py
 [Product plan in Korean](docs/plan.md) · [Three-minute demo](docs/demo.md) · [Devpost draft and AI disclosure](docs/submission.md)
 
 Built with React, TypeScript, Vite, Lucide, Inter and IBM Plex Mono. OpenAI Codex assisted with planning, implementation, tests and documentation. Analysis runs locally without a hosted model.
+
+## Docker deployment
+
+Run `docker compose up -d --build` and check `docker compose ps`. The production container serves static files at http://127.0.0.1:18147 with a health check. For HTTPS, use a reverse proxy on the host.
+
+[66-second demo](docs/submission/agenttrace-demo.mp4) · [Example patch and exported review](docs/submission/example/)
