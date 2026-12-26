@@ -19,7 +19,7 @@ function prose(value: string): string {
   return singleLine(value).replace(/[\\`*_{}[\]<>#~!|]/g, '\\$&')
 }
 
-export function buildReport(trace: Trace, files: ReviewedFile[], reviewed: ReadonlySet<string>): string {
+export function buildReport(trace: Trace, files: ReviewedFile[], reviewed: ReadonlySet<string>, notes: ReadonlyMap<string, string> = new Map()): string {
   const done = files.filter(file => reviewed.has(file.path)).length
   const findings = files.reduce((sum, file) => sum + file.findings.length, 0)
   const lines = [
@@ -44,6 +44,8 @@ export function buildReport(trace: Trace, files: ReviewedFile[], reviewed: Reado
       const location = finding.line == null ? '' : ` (${finding.side ?? 'new'} line ${finding.line})`
       lines.push(`  - **${prose(finding.title)}**${location} — ${prose(finding.detail)}`)
     }
+    const note = notes.get(file.path)?.trim()
+    if (note) lines.push('  - **Reviewer note** ' + prose(note.replace(/\s+/g, ' ')))
     if (file.related.length) lines.push(`  - **Import links** ${file.related.map(literal).join(', ')}`)
   }
 

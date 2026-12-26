@@ -44,3 +44,8 @@ test('keeps file-level findings distinct from line evidence', () => {
   expect(report).toContain('**Scope** — Check the workflow.')
   expect(report).not.toContain('Import links**')
 })
+
+test('keeps reviewer notes separate from diff text and escapes markup', () => {
+  const notes = new Map([[file.path, 'Check access\n**before** merging']])
+  expect(buildReport(trace, [file], new Set(), notes)).toContain('**Reviewer note** Check access \\*\\*before\\*\\* merging')
+})
